@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interior Stylist | Redesign Your Space</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">AI <span>Interior Stylist</span></h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/gallery_page">Gallery</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Transform your room with AI</h2>
+            <p>Upload a photo of your empty room and watch it come to life with professional design aesthetics.</p>
+        </section>
+
+        <section class="upload-section">
+            <div class="card">
+                <form id="upload-form">
+                    <div class="file-upload" id="drop-zone">
+                        <input type="file" id="file-input" name="file"
+                            accept="image/png, image/jpeg, image/jpg, image/webp" hidden>
+                        <div class="upload-icon">+</div>
+                        <p>Click or drag to upload room image</p>
+                        <span id="file-name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="style-select">Choose Aesthetic</label>
+                        <select id="style-select" name="style">
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Industrial">Industrial</option>
+                            <option value="Bohemian">Bohemian</option>
+                            <option value="Scandinavian">Scandinavian</option>
+                            <option value="Modern Luxury">Modern Luxury</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="furniture-input">Furniture Preferences (Optional)</label>
+                        <input type="text" id="furniture-input" name="furniture"
+                            placeholder="e.g. leather sofa, wooden coffee table">
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="generate-btn">Reimagine My Room</button>
+                </form>
+            </div>
+
+            <div id="status-container" class="status-card h-hidden">
+                <div class="loader"></div>
+                <p id="status-text">Processing your room...</p>
+                <div id="result-preview" class="result-preview h-hidden">
+                    <h3>Your New Design</h3>
+                    <img id="generated-image" src="" alt="Generated Design">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 AI Interior Stylist Capstone Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

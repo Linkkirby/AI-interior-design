@@ -1,0 +1,81 @@
+================================================================================
+                        AI INTERIOR STYLIST - PROJECT SUMMARY
+================================================================================
+
+1. PROJECT OVERVIEW
+-------------------
+AI Interior Stylist is a full-stack web application designed to reimagine empty 
+room images using generative AI. Users can upload a 2d photo of a room, select 
+a design aesthetic (e.g., Minimalist, Industrial, Bohemian), and receive a 
+furnished, professionally styled version of their space. Users can also 
+specify furniture preferences (e.g., "leather sofa") to guide the AI.
+
+
+2. TECHNICAL ARCHITECTURE (THE TECH STACK)
+------------------------------------------
+* FRONTEND: 
+    - Pure Vanilla JavaScript, HTML5, and CSS3.
+    - Features a modern "Glassmorphism" design with responsive layouts.
+    - Handles asynchronous file uploads and real-time status polling.
+
+* BACKEND:
+    - Python Flask (Web Framework).
+    - SQLAlchemy (ORM) for database management.
+    - Custom ComfyClient for interfacing with the ComfyUI API.
+
+* DATABASE:
+    - SQLite (Local development).
+    - Tables: `design_requests` (Tracks IDs, file paths, styles, and status).
+
+* AI ENGINE:
+    - ComfyUI running Stable Diffusion XL (SDXL).
+    - Model: `juggernautXL_ragnarokBy.safetensors`.
+
+
+3. AI PIPELINE & OPTIMIZATIONS
+------------------------------
+The AI pipeline is specifically optimized for efficiency and low VRAM usage 
+(compatible with 4GB GPUs):
+
+* IMAGE-TO-IMAGE (I2I) APPROACH:
+  Instead of using heavy 5GB ControlNet models, the app uses a direct 
+  Image-to-Image workflow. This significantly reduces the memory footprint 
+  while still respecting the original room's layout.
+
+* DENOISE CALIBRATION:
+  We use a denoise value of 0.55. This ensures that the AI stays 70-80% 
+  faithful to the original room's walls, windows, and floor while creative 
+  enough to add new furniture and lighting.
+
+* ASYNC API HOOKS:
+  The backend sends a JSON-based workflow to ComfyUI, waits for the 
+  generation to hit the `/history` endpoint, and then serves the final 
+  image back to the gallery.
+
+
+4. PROJECT WORKFLOW
+-------------------
+1.  USER UPLOAD: User selects an image and a style in the web UI.
+2.  DATABASE LOG: A "Pending" entry is created in the SQLite database.
+3.  AI TRIGGER: Flask sends the workflow JSON to ComfyUI (Localhost:8188).
+4.  STATUS POLLING: The frontend "pings" the backend every 3 seconds to check 
+    if the generation is complete.
+5.  RESULT DISPLAY: Once done, the generated image is saved to the `/uploads` 
+    folder and displayed to the user.
+
+
+5. KEY CONSIDERATIONS FOR RUNNING
+---------------------------------
+* PYTHON COMPATIBILITY: 
+  The project is optimized for Python 3.13. Note that SQLAlchemy was 
+  manually upgraded within the virtual environment (.venv) to ensure 
+  compatibility with this newer Python version.
+
+* COMFYUI STARTUP:
+  ComfyUI should be started with the `--listen 127.0.0.1 --port 8188` 
+  flags to ensure the API is accessible to the Flask backend.
+
+
+================================================================================
+                    DEVELOPED AS A CAPSTONE PORTFOLIO PIECE
+================================================================================
